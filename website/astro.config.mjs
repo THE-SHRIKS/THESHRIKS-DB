@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 // Canonical origin. Override with SITE_URL for previews; production defaults to the live domain.
-const siteUrl = (process.env.SITE_URL ?? "https://db.theshriks.space").replace(/\/+$/, "");
+const siteUrl = (process.env.SITE_URL ?? "https://theshriksdb.theshriks.space").replace(/\/+$/, "");
 
 export default defineConfig({
   site: siteUrl,

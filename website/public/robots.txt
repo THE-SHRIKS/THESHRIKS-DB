@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://db.theshriks.space/sitemap-index.xml
+Sitemap: https://theshriksdb.theshriks.space/sitemap-index.xml

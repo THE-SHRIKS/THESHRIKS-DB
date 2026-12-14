@@ -21,7 +21,7 @@ interface Props {
 
 const { title, description, tone = "light", noindex = false } = Astro.props;
 const full = title === "THE SHRIKS DB" ? "THE SHRIKS DB | Event-sourced database engine" : `${title} · THE SHRIKS DB`;
-const origin = (Astro.site ?? new URL("https://db.theshriks.space")).origin;
+const origin = (Astro.site ?? new URL("https://theshriksdb.theshriks.space")).origin;
 const canonical = new URL(Astro.url.pathname, origin).href;
 const preview = process.env.SITE_NOINDEX === "1" || process.env.VERCEL_ENV === "preview";
 const image = new URL("/og-image.png", origin).href;
