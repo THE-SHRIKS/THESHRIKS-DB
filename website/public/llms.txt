@@ -1,0 +1,18 @@
+# THE SHRIKS DB (ShrikDB)
+
+> Experimental event-sourced database engine by THE SHRIKS. An immutable append-only write-ahead log is authoritative; documents and other views are projections.
+
+Source repository: https://github.com/THE-SHRIKS/THESHRIKS-DB
+Public source, license pending. Not production-ready. Go core, TypeScript Phase 5/5 Performance/6 and React console are present individually; the unified gateway and streams/multitenancy backend are missing. No published benchmark or independent audit is claimed.
+
+## Documentation
+- [Overview](https://theshriksdb.theshriks.space/)
+- [Engine](https://theshriksdb.theshriks.space/engine/)
+- [Architecture](https://theshriksdb.theshriks.space/architecture/)
+- [Integrity](https://theshriksdb.theshriks.space/security/)
+- [Truth Bridge](https://theshriksdb.theshriks.space/truth-bridge/)
+- [Docs](https://theshriksdb.theshriks.space/docs/)
+- [API](https://theshriksdb.theshriks.space/docs/api/)
+- [Event model](https://theshriksdb.theshriks.space/docs/event-model/)
+- [Status](https://theshriksdb.theshriks.space/status/)
+- [Contributing](https://theshriksdb.theshriks.space/contribute/)

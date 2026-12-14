@@ -1,0 +1,5 @@
+---
+import EngineeringPage from "../components/EngineeringPage.astro";
+const sections = [{"title": "Read the source", "body": "Start with the repository README, architecture and tests. License terms are pending; do not assume an unrestricted open-source license.", "scene": "wal", "path": "README.md"}, {"title": "Contribute carefully", "body": "Potential areas: end-to-end integration, replacing console placeholders, test automation and reproducible benchmarks. Discuss changes with maintainers through GitHub issues.", "scene": "projection", "path": "frontend-integration.test.ts", "links": [{"href": "https://github.com/THE-SHRIKS/THESHRIKS-DB/issues", "label": "Open GitHub issues"}]}];
+---
+<EngineeringPage title="Contribute" description="Read the public source, report issues and explore contributions to the experimental ShrikDB database project." eyebrow="Public source" heading="Work from the evidence." scene="input" sections={sections}/>
