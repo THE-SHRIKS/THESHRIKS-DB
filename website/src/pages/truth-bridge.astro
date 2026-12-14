@@ -1,0 +1,5 @@
+---
+import EngineeringPage from "../components/EngineeringPage.astro";
+const sections = [{"title": "Irreversibility gate", "body": "Only events with the irreversibility marker may cross the bridge.", "scene": "input", "path": "phase6/bridge/irreversibility-gate.ts"}, {"title": "Idempotency registry", "body": "The registry is designed to prevent duplicate delivery. End-to-end exactly-once guarantees require validation of the destination and failure modes.", "scene": "hash", "path": "phase6/bridge/idempotency-registry.ts"}, {"title": "Safe buffer", "body": "A crash-safe buffer records pending events for recovery and redelivery.", "scene": "wal", "path": "phase6/bridge/safe-buffer.ts"}, {"title": "Batch forwarding", "body": "The forwarding stage supports retry, backoff and backpressure.", "scene": "order", "path": "phase6/bridge/batch-forwarder.ts"}];
+---
+<EngineeringPage title="Truth Bridge" description="Explore the experimental Phase 6 pipeline for gating, idempotency, buffering and batch forwarding of events." eyebrow="Phase 6" heading="From velocity to truth." scene="graph" sections={sections}/>

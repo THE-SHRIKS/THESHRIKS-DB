@@ -1,0 +1,5 @@
+---
+import EngineeringPage from "../components/EngineeringPage.astro";
+const sections = [{"title": "Present in source", "body": "Go core, Phase 5 WAL, Phase 5 Performance, Phase 6 Truth Bridge and the React developer console. Test scripts and benchmark runners are included.", "scene": "wal", "path": "README.md"}, {"title": "Not yet complete", "body": "The unified gateway and Phase 2AB streams and multitenancy backend are not in this repository. Some console functionality remains placeholder.", "scene": "projection", "path": "pages/Storage.tsx"}, {"title": "Release boundaries", "body": "No published benchmark results, container distribution or root license file are present in the inspected source. Not production-ready.", "scene": "hash", "path": "README.md"}];
+---
+<EngineeringPage title="Project status" description="Current source availability and limitations of the experimental ShrikDB database engine and developer console." eyebrow="Project status" heading="Built to be studied." scene="order" sections={sections}/>

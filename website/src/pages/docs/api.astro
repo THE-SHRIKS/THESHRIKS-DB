@@ -1,0 +1,5 @@
+---
+import EngineeringPage from "../../components/EngineeringPage.astro";
+const sections = [{"title": "Create a project", "body": "POST /api/projects creates a project and returns client credentials. Authenticated calls use X-Client-ID and X-Client-Key headers.", "scene": "input", "path": "shrikdb/pkg/server/server.go"}, {"title": "Append and read", "body": "POST /api/events appends an event; GET /api/events/read reads events from a sequence position.", "scene": "wal", "path": "shrikdb/pkg/api/api.go"}, {"title": "Replay and health", "body": "POST /api/replay; GET /health, /ready and /metrics expose operational endpoints.", "scene": "replay", "path": "shrikdb/pkg/server/server.go"}];
+---
+<EngineeringPage title="HTTP API" description="Core HTTP routes for project creation, event append, event reading, replay, health, readiness and metrics." eyebrow="API reference" heading="Write and read events." scene="input" sections={sections}/>

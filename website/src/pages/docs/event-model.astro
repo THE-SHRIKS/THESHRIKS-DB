@@ -1,0 +1,5 @@
+---
+import EngineeringPage from "../../components/EngineeringPage.astro";
+const sections = [{"title": "Event fields", "body": "Event ID, project ID, event type, payload, payload hash, sequence number, timestamp and previous hash. IDs, ordering and timestamps are assigned by the server.", "scene": "order", "path": "shrikdb/pkg/event/event.go"}, {"title": "Validation", "body": "Payloads must be valid JSON, limited to 1 MB according to the README. Project and event identifiers follow validated character rules.", "scene": "hash", "path": "shrikdb/pkg/event/event.go"}];
+---
+<EngineeringPage title="Event model" description="Learn ShrikDB event fields, server ordering, canonical payload hashes and previous-hash links." eyebrow="Event schema" heading="An event has a position." scene="hash" sections={sections}/>

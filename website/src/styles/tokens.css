@@ -1,0 +1,45 @@
+/* Brown is the default surface. .sand re-themes a section to the cool off-white.
+   Palette sampled from the reference: brown #532E1C, off-white #E6E6E6. */
+:root {
+  --paper: #532E1C;
+  --paper-sunk: #452719;
+  --night: #0F0F0F;
+  --ink: #E6E6E6;
+  --ink-soft: #E6E6E6;
+  --mute: #C5A880;
+  --line: rgb(230 230 230 / 38%);
+  --navy: #E6E6E6;
+  --navy-bright: #E6E6E6;
+  --sky: #E6E6E6;
+  --on-ink: #532E1C;
+  --bone: #E6E6E6;
+  --code-line: #E6E6E6;
+  --blue-lit: #C5A880;
+
+  --font-display: "DotGothic16", "Courier New", monospace;
+  --font-body: "Hanken Grotesk Variable", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-pixel: "Tiny5", "Courier New", monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page: 80rem;
+  --header: 4.5rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 4px;
+}
+
+.sand {
+  --paper: #E6E6E6;
+  --paper-sunk: #D8D8D8;
+  --ink: #0F0F0F;
+  --ink-soft: #532E1C;
+  --mute: #532E1C;
+  --line: rgb(15 15 15 / 28%);
+  --navy: #532E1C;
+  --navy-bright: #532E1C;
+  --sky: #532E1C;
+  --on-ink: #E6E6E6;
+  --code-line: #532E1C;
+  background-color: var(--paper);
+  color: var(--ink);
+}

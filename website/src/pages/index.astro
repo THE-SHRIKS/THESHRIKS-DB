@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Walkthrough from "../components/Walkthrough.astro";
+import PixelBand from "../components/PixelBand.astro";
+import PixelArt from "../components/PixelArt.astro";
+import SecurityRows from "../components/SecurityRows.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import {REPO} from "../data/site";
+const quickstart="# Go core engine\ngit clone "+REPO+".git\ncd THESHRIKS-DB/shrikdb\ngo build -o shrikdb ./cmd/shrikdb\n./shrikdb --demo";
+---
+<Base title="THE SHRIKS DB" description="THE SHRIKS DB (ShrikDB) is an experimental event-sourced database engine built around an immutable, append-only write-ahead log." tone="dark">
+<section class="hero">
+<img class="hero__poster" src="/assets/video/hero-poster.webp" alt="" width="1920" height="1080" fetchpriority="high"/>
+<video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-poster.webp" aria-hidden="true" tabindex="-1"><source src="/assets/video/hero.mp4" type="video/mp4"/></video>
+<p class="float" style="top:30%;right:5%;color:#E6E6E6">An experimental database engine built on an immutable event log. State is derived, not stored as truth.</p>
+<p class="float" style="top:18%;left:5%;color:#E6E6E6;max-width:9rem">(01)<br/>Public source<br/>Experimental</p>
+<div class="hero__body wrap"><h1 class="rise" style="--d:100ms"><span>Every change is an event.</span> <em>The log is the truth.</em></h1><div class="hero__row rise" style="--d:300ms"><p class="hero__sub">Write once to an append-only log. Verify its history. Rebuild documents, indexes and derived state through replay.</p><div class="btn-row"><a class="btn btn--light" href="#workflow">Explore the engine <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href={REPO}>View source</a></div></div></div>
+<button type="button" class="hero__pause" data-video-toggle>Pause film</button>
+</section>
+<section class="proof"><ul class="wrap proof__list"><li><b class="px">Append only</b>One authoritative event log.</li><li><b class="px">SHA-256</b>Canonical payload hashing.</li><li><b class="px">Ordered</b>Server-assigned sequences.</li><li><b class="px">Replayable</b>Rebuild derived views.</li></ul></section>
+<div class="marquee" aria-hidden="true"><div class="marquee__track">{[0,1].map(()=><div class="marquee__group"><span>Event sourcing</span><span>Write-ahead log</span><span>Hash chain</span><span>Projections</span><span>Go engine</span><span>Truth Bridge</span><span>Crash recovery</span></div>)}</div></div>
+<section class="section sand"><p class="float" style="bottom:12%;left:5%">(02) History first.<br/>State second.</p><div class="wrap statement reveal"><div><p class="eyebrow">What it is</p><h2 class="h2">History is the database. State is computed.</h2></div><div class="statement__body"><p>Systems often maintain a document store, broker, cache and audit trail separately. Those views can diverge.</p><p>ShrikDB explores one durable log from which state is derived. The Go engine and experimental TypeScript layers make this architecture readable and testable.</p><p style="margin-top:1.8rem"><a class="btn btn--solid" href="/engine/">Read the engine →</a></p></div></div></section>
+<section class="section" id="workflow"><p class="float" style="top:7%;right:5%">(03) Six steps.<br/>One source of truth.</p><div class="wrap"><div class="reveal"><p class="eyebrow">Event lifecycle</p><h2 class="h2">From a write to a rebuild.</h2></div><Walkthrough/></div></section>
+<section class="section sand"><div class="wrap"><div class="ground__head reveal"><div><p class="eyebrow">Projections</p><h2 class="h2">Discard the view. Keep the history.</h2></div><p class="lede">Documents and indexes are derived from events. Replay can regenerate the view without making it the authority.</p></div><div class="ground__body reveal"><ul class="quotes"><li><b>Append</b><span>Record a change.</span></li><li><b>Project</b><span>Compute a useful view.</span></li><li><b>Replay</b><span>Reconstruct from history.</span></li></ul><PixelArt scene="projection" label="Pixel animation of a log branching into projections" tone="sand"/></div></div></section>
+<section class="section"><div class="wrap money"><div class="reveal"><p class="eyebrow">Truth Bridge</p><h2 class="h2">From velocity to durability.</h2><p class="lede">Phase 6 explores a boundary between in-memory events and the durable WAL, with gating, idempotency, buffering and forwarding.</p><p><a class="btn btn--light" href="/truth-bridge/">Inspect the bridge →</a></p></div><PixelArt scene="hash" label="Pixel chain illustrating linked events"/></div></section>
+<PixelBand/>
+<section class="section"><div class="wrap"><div class="reveal"><p class="eyebrow">Source-led</p><h2 class="h2">What the code actually does.</h2><p class="lede">Every claim points to the implementation. No independent audit or published benchmark is claimed.</p></div><SecurityRows/><p class="note"><a href="/security/">Read integrity and limitations.</a></p></div></section>
+<section class="section sand"><div class="wrap"><div class="reveal"><p class="eyebrow">Architecture</p><h2 class="h2">One log. Rebuildable projections.</h2><p class="lede">The Go core handles events, authentication, the WAL and replay. Separate TypeScript layers explore performance and durable forwarding.</p></div><div class="archpx reveal"><PixelArt scene="graph" ratio="2 / 1" tone="sand" label="Pixel diagram of the log and three derived views"/></div><p><a class="btn btn--solid" href="/architecture/">Read the architecture →</a></p></div></section>
+<section class="section"><div class="wrap run"><div class="reveal"><p class="eyebrow">Run it yourself</p><h2 class="h2">Read the source. Try the core.</h2><p class="lede">Experimental software, not a production-ready unified stack. The console and Go core are separate components.</p><p><a class="btn btn--light" href="/docs/">Read the docs →</a></p></div><CodeBlock title="Terminal · Go core" code={quickstart}/></div></section>
+<section class="section closing sand"><div class="wrap reveal"><h2>Build state from truth.</h2><div class="btn-row"><a class="btn btn--solid" href={REPO}>Read the source ↗</a><a class="btn btn--ghost" href="/status/">Project status</a></div></div></section>
+</Base>
+<script>
+ const video=document.querySelector<HTMLVideoElement>(".hero__video");const toggle=document.querySelector<HTMLButtonElement>("[data-video-toggle]");
+ if(video&&toggle){const reduced=matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>{if(reduced.matches){video.pause();toggle.hidden=true;}else{toggle.hidden=false;toggle.textContent=video.paused?"Play film":"Pause film";}};reduced.addEventListener("change",sync);video.addEventListener("play",sync);video.addEventListener("pause",sync);toggle.addEventListener("click",()=>{if(video.paused){video.dataset.userPaused="false";void video.play().catch(()=>{});}else{video.dataset.userPaused="true";video.pause();}});sync();}
+</script>

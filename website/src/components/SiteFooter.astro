@@ -1,0 +1,9 @@
+---
+import {NAV,REPO,REPO_BLOB} from "../data/site";
+---
+<footer class="ftr on-dark"><div class="wrap"><div class="ftr__top">
+<div class="ftr__brand"><a class="ftr__logo" href="/" aria-label="THE SHRIKS DB home"><span class="wordmark">THE SHRIKS DB</span></a><p class="ftr__tag">The log is the truth. Experimental database infrastructure by THE SHRIKS.</p></div>
+<div><h3>Site</h3><ul>{NAV.map(n=><li><a href={n.href}>{n.label}</a></li>)}<li><a href="/status/">Status</a></li></ul></div>
+<div><h3>Source</h3><ul><li><a href={REPO}>Repository</a></li><li><a href={REPO_BLOB+"README.md"}>README</a></li><li><a href={REPO+"/issues"}>Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
+<div><h3>Read</h3><ul><li><a href="/truth-bridge/">Truth Bridge</a></li><li><a href="/docs/api">HTTP API</a></li><li><a href="/docs/event-model">Event model</a></li><li><a href="https://www.theshriks.space/">THE SHRIKS</a></li></ul></div></div>
+<div class="ftr__base"><span>THE SHRIKS DB · Built by THE SHRIKS</span><span>Experimental. Public source. License pending.</span></div></div></footer>

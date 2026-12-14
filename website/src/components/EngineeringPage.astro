@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import PixelArt from "./PixelArt.astro";
+import CodeBlock from "./CodeBlock.astro";
+import SourceLink from "./SourceLink.astro";
+interface Section{title:string;body:string;scene?:string;path?:string;kind?:"blob"|"tree";code?:string;links?:{href:string;label:string}[]}
+interface Props{title:string;description:string;eyebrow:string;heading:string;scene:string;sections:Section[]}
+const {title,description,eyebrow,heading,scene,sections}=Astro.props;
+---
+<Base title={title} description={description}><section class="wrap phead"><div><p class="eyebrow">{eyebrow}</p><h1>{heading}</h1><p class="lede">{description}</p></div><PixelArt scene={scene} label={heading+" pixel illustration"}/></section>
+{sections.map((s,i)=><section class:list={["section",i%2===0&&"sand"]}><div class="wrap cap"><div class="cap__text"><span class="cap__n px">{String(i+1).padStart(2,"0")}</span><h2>{s.title}</h2><p>{s.body}</p>{s.path&&<p><SourceLink path={s.path} kind={s.kind||"blob"}/></p>}{s.links&&<ul>{s.links.map(l=><li><a href={l.href}>{l.label} →</a></li>)}</ul>}</div>{s.code?<CodeBlock title="REFERENCE" code={s.code}/>:<PixelArt scene={s.scene||scene} label={s.title+" pixel diagram"} tone={i%2===0?"sand":"dark"}/>}</div></section>)}
+<section class="section sand"><div class="wrap"><p class="eyebrow">Continue reading</p><div class="btn-row"><a class="btn btn--solid" href="/docs/">Documentation →</a><a class="btn btn--ghost" href="/status/">Project status</a></div></div></section></Base>
